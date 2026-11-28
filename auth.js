@@ -542,14 +542,12 @@ document.addEventListener("DOMContentLoaded", () => {
       try {
         showMessage("Connecting to Google...");
 
-        const { error } = await supabaseClient.auth.signInWithOAuth({
-          provider: "google",
-          options: {
-            redirectTo:
-              window.location.origin + window.location.pathname
-          }
-        });
-
+       const { error } = await supabaseClient.auth.signInWithOAuth({
+  provider: "google",
+  options: {
+    redirectTo: "https://marquezfaith-123.github.io/Check-w-raby/login.html"
+  }
+});
         if (error) throw error;
 
       } catch (error) {
