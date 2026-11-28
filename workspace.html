@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100608">
+  <title>Check W Raby | AI Answer Verification</title>
+  <link rel="icon" type="image/png" href="cat.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- INTRO / LOADING SCREEN -->
+  <section id="introScreen" class="intro-screen">
+    <div class="intro-content">
+      <div class="intro-orbit"></div>
+      <img src="cat.png" alt="Check W Raby verification cat"
+           class="intro-cat" id="introCat">
+      <h1>Check <span>W Raby</span></h1>
+      <p>Your AI Answer Verification Assistant</p>
+      <div class="loading-track">
+        <div class="loading-progress"></div>
+      </div>
+      <small>Preparing your verification workspace...</small>
+    </div>
+  </section>
+
+  <main id="app" class="app hidden">
+
+    <!-- TOP NAVIGATION -->
+    <header class="topbar" hidden>
+      <div class="brand">
+        <img src="cat.png" alt="Raby cat logo">
+        <div>
+          <h1>Check <span>W Raby</span></h1>
+          <p>AI ANSWER VERIFICATION ASSISTANT</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <span class="system-status">
+          <span class="status-dot"></span> Workspace ready
+        </span>
+
+        <button class="outline-btn" id="historyBtn">
+          History
+        </button>
+
+        <button class="gold-btn" id="newSessionBtn">
+          + New Session
+        </button>
+
+        <!-- USER PROFILE MENU -->
+        <div class="profile-menu" id="profileMenu">
+          <button class="profile-trigger" id="profileTrigger"
+                  type="button" aria-expanded="false">
+            <span class="profile-avatar" id="profileAvatar">U</span>
+            <span class="profile-chevron">⌄</span>
+          </button>
+
+          <div class="profile-dropdown hidden" id="profileDropdown">
+            <div class="profile-dropdown-heading">
+              <strong id="menu-user-email">User Account</strong>
+              <small id="menu-user-role">Member</small>
+            </div>
+
+            <button type="button" id="view-profile-btn">
+              <span>👤</span> View Profile
+            </button>
+
+            <button type="button" id="membership-btn">
+              <span>👑</span> Purchase Membership
+            </button>
+
+            <div class="dropdown-divider"></div>
+
+            <button type="button" id="menu-logout-btn"
+                    class="logout-menu-button">
+              <span>↪</span> Log Out
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- WELCOME SECTION -->
+    <section class="welcome-strip" hidden>
+      <div>
+        <span class="eyebrow">YOUR PERSONAL FACT-CHECKING COMPANION</span>
+        <div class="personal-greeting">
+    <p id="userGreeting">Hi!</p>
+</div>
+
+<h1>Don't just trust it. Check it.</h1>
+        <p>Organize claims, discover sources, and document the evidence behind AI-generated information.</p>
+      </div>
+
+      <div class="welcome-cat">
+        <img src="cat.png" alt="Raby, your AI assistant">
+      </div>
+    </section>
+
+    <!-- TOPIC SEARCH -->
+    <section class="search-section" hidden>
+      <div class="search-heading">
+        <div>
+          <h3>What would you like to investigate?</h3>
+          <p>Search a topic to get claim ideas and relevant source links.</p>
+        </div>
+        <span class="search-icon">⌕</span>
+      </div>
+
+      <form id="topicSearchForm" class="topic-search">
+        <input id="topicSearch" type="search"
+          placeholder="Try: corruption in the Philippines..."
+          autocomplete="off">
+        <button class="gold-btn" type="submit">Explore Topic ↗</button>
+      </form>
+
+      <div class="quick-searches">
+        <span>Try:</span>
+        <button type="button" class="topic-chip" data-topic="Philippine corruption">Corruption</button>
+        <button type="button" class="topic-chip" data-topic="Climate change">Climate change</button>
+        <button type="button" class="topic-chip" data-topic="Artificial intelligence">Artificial intelligence</button>
+        <button type="button" class="topic-chip" data-topic="Health misinformation">Health misinformation</button>
+      </div>
+    </section>
+
+    <!-- MAIN DASHBOARD -->
+    <section class="dashboard" hidden>
+      <div class="stat-card">
+        <span class="stat-label">TOTAL CLAIMS</span>
+        <strong id="totalClaims">0</strong>
+        <small>Claims in this session</small>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">REVIEWED</span>
+        <strong id="reviewedClaims">0</strong>
+        <small>Sources selected for review</small>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">VERIFIED</span>
+        <strong id="verifiedClaims">0</strong>
+        <small>Recorded as supported</small>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">NEEDS ATTENTION</span>
+        <strong id="pendingClaims">0</strong>
+        <small>Pending or disputed claims</small>
+      </div>
+    </section>
+
+    <!-- THREE-COLUMN WORKSPACE -->
+    <section class="workspace" hidden>
+
+      <!-- LEFT: RABY AI ASSISTANT -->
+      <aside class="panel assistant-panel">
+        <div class="panel-heading">
+          <div class="assistant-profile">
+            <img src="cat.png" alt="Raby">
+            <div>
+              <h3>Raby AI</h3>
+              <span class="online-label">● Assistant</span>
+            </div>
+          </div>
+
+          <button class="icon-btn" id="clearChatBtn" title="Clear chat">↻</button>
+        </div>
+
+        <div class="chat-messages" id="chatMessages" aria-live="polite">
+          <div class="message assistant-message">
+            <img src="cat.png" alt="Raby">
+            <div class="bubble">
+              <strong>Hi! I'm Raby. 🐈‍⬛</strong>
+              <p>I'll help you organize claims, discover possible sources, and track the evidence you review.</p>
+              <p>Start by searching a topic, pasting an AI answer, or asking me where to find reliable information.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-suggestions">
+          <span>QUICK PROMPTS</span>
+
+          <button type="button" class="prompt-btn"
+            data-prompt="Suggest claims about corruption in the Philippines.">
+            Suggest claims
+          </button>
+
+          <button type="button" class="prompt-btn"
+            data-prompt="Where can I find credible academic sources?">
+            Find credible sources
+          </button>
+
+          <button type="button" class="prompt-btn"
+            data-prompt="Explain how I should verify a claim.">
+            How to verify
+          </button>
+        </div>
+
+        <form id="chatForm" class="chat-input-area">
+          <input id="chatInput" type="text"
+            placeholder="Ask Raby for help..." autocomplete="off">
+          <button type="submit" aria-label="Send message">➤</button>
+        </form>
+
+        <p class="privacy-note">Review evidence carefully before trusting a claim.</p>
+      </aside>
+
+      <!-- CENTER: CLAIM WORKSPACE -->
+      <section class="panel claims-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">YOUR WORKSPACE</span>
+            <h3>Claim Verification</h3>
+            <p>Break information into checkable statements.</p>
+          </div>
+          <span class="workspace-badge">LIVE SESSION</span>
+        </div>
+
+        <div class="field-group">
+          <label for="answerInput">AI-GENERATED ANSWER / TEXT INPUT</label>
+
+          <textarea id="answerInput" rows="5"
+            placeholder="Paste an AI-generated answer here. Separate paragraphs or sentences into individual claims for review."></textarea>
+
+          <div class="field-actions">
+            <span>Keep claims specific and factual.</span>
+            <button type="button" class="text-btn" id="extractBtn">Organize into claims ↗</button>
+          </div>
+        </div>
+
+        <div class="add-claim-box">
+          <label for="claimInput">ADD AN INDIVIDUAL CLAIM</label>
+
+          <textarea id="claimInput" rows="3"
+            placeholder="Write one factual statement that you want to check..."></textarea>
+
+          <button type="button" class="gold-btn full-btn" id="addClaimBtn">
+            + Add Claim to Workspace
+          </button>
+        </div>
+
+        <div class="claims-toolbar">
+          <div>
+            <h3>Your Claims <span id="claimCountBadge">0</span></h3>
+            <p>Choose a claim to see suggested sources on the right.</p>
+          </div>
+
+          <select id="claimFilter" aria-label="Filter claims">
+            <option value="all">All claims</option>
+            <option value="pending">Pending</option>
+            <option value="verified">Verified</option>
+            <option value="unverified">Unverified</option>
+            <option value="disputed">Disputed</option>
+          </select>
+        </div>
+
+        <div id="claimsList" class="claims-list">
+          <div class="empty-state">
+            <span>✦</span>
+            <h3>Your workspace is waiting</h3>
+            <p>Search a topic or add your first claim to get started.</p>
+          </div>
+        </div>
+
+        <div class="workspace-footer">
+          <button type="button" class="outline-btn" id="exportBtn">Export Report</button>
+          <button type="button" class="outline-btn" id="saveBtn">Save Session</button>
+        </div>
+
+        <!-- NEW VEYRA AI TOOLS -->
+        <section class="veyra-tools" aria-label="Additional verification tools">
+
+          <div class="tools-heading">
+            <span class="eyebrow">VEYRA AI TOOLS</span>
+            <h3>Research &amp; Verification Tools</h3>
+            <p>Generate reports, citations, and analytics from the claims you have reviewed.</p>
+          </div>
+
+          <div class="tool-grid">
+
+            <!-- AUTOMATIC REPORT -->
+            <article class="tool-card">
+              <h4>Automatic Verification Report</h4>
+              <p>Export your claims, recorded statuses, references, and review notes.</p>
+
+              <button type="button" class="gold-btn full-btn" id="generateFullReportBtn">
+                Generate Report
+              </button>
+            </article>
+
+            <!-- CITATION GENERATOR -->
+            <article class="tool-card">
+              <h4>APA 7 Citation Generator</h4>
+              <p>Build draft references from the source links selected for your claims.</p>
+
+              <div id="citationOutput" class="citation-output">
+                Your generated references will appear here.
+              </div>
+
+              <button type="button" class="outline-btn full-btn" id="generateCitationsBtn">
+                Generate Citations
+              </button>
+
+              <button type="button" class="text-btn full-btn" id="copyCitationsBtn">
+                Copy References
+              </button>
+            </article>
+
+            <!-- ANALYTICS -->
+            <article class="tool-card">
+              <h4>Verification Analytics</h4>
+              <p>Summary of the claims currently in this workspace.</p>
+
+              <div class="analytics-grid">
+                <div>
+                  <strong id="analytics-reviewed">0</strong>
+                  <span>Reviewed</span>
+                </div>
+
+                <div>
+                  <strong id="analytics-verified">0</strong>
+                  <span>Verified</span>
+                </div>
+
+                <div>
+                  <strong id="analytics-unverified">0</strong>
+                  <span>Unverified</span>
+                </div>
+
+                <div>
+                  <strong id="analytics-conflicting">0</strong>
+                  <span>Conflicting</span>
+                </div>
+
+                <div>
+                  <strong id="analytics-pending">0</strong>
+                  <span>Pending</span>
+                </div>
+              </div>
+
+              <p class="tool-disclaimer">
+                Counts reflect statuses recorded by the user, not an independent truth determination.
+              </p>
+            </article>
+
+            <!-- FILE UPLOAD -->
+            <article class="tool-card">
+              <h4>File Upload Verification</h4>
+              <p>Extract text from PDF or DOCX files and organize candidate claims for review.</p>
+
+              <label class="file-picker" for="verificationFile">
+                Choose PDF or DOCX
+              </label>
+
+              <input
+                id="verificationFile"
+                type="file"
+                accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+              >
+
+              <p id="fileUploadStatus" class="file-status" aria-live="polite">
+                No file selected.
+              </p>
+
+              <button type="button" class="gold-btn full-btn" id="extractUploadedFileBtn">
+                Extract &amp; Organize Claims
+              </button>
+            </article>
+
+            <!-- CLOUD HISTORY -->
+            <article class="tool-card cloud-history-card">
+              <h4>Cloud Verification History</h4>
+              <p>Save and retrieve sessions from your signed-in Supabase account.</p>
+
+              <div class="tool-actions">
+                <button type="button" class="gold-btn" id="saveCloudSessionBtn">
+                  Save to Account
+                </button>
+
+                <button type="button" class="outline-btn" id="loadCloudHistoryBtn">
+                  Load History
+                </button>
+              </div>
+
+              <div id="cloudHistoryList" class="cloud-history-list">
+                Sign in to access account history.
+              </div>
+            </article>
+
+          </div>
+        </section>
+      </section>
+
+      <!-- RIGHT: SOURCE SUGGESTIONS -->
+      <aside class="panel sources-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">EVIDENCE DISCOVERY</span>
+            <h3>Source Suggestions</h3>
+            <p>Find references related to your selected claim.</p>
+          </div>
+
+          <span class="source-count">03</span>
+        </div>
+
+        <div id="selectedClaimBox" class="selected-claim-box">
+          <span>SELECTED CLAIM</span>
+          <p id="selectedClaimText">
+            Choose a claim from your workspace to find relevant sources.
+          </p>
+        </div>
+
+        <div id="sourceList" class="source-list">
+          <div class="source-placeholder">
+            <span>⌕</span>
+            <p>Your three suggested source links will appear here.</p>
+          </div>
+        </div>
+
+        <div class="source-guidance">
+          <span class="guidance-icon">ⓘ</span>
+          <p>
+            <strong>Remember</strong><br>
+            A source link is not proof by itself. Check its author, publication date, evidence, and whether it directly supports the claim.
+          </p>
+        </div>
+
+        <div class="reference-notes">
+          <label for="sourceNotes">REVIEW NOTES</label>
+
+          <textarea id="sourceNotes" rows="3"
+            placeholder="Record what the source says and how it relates to your claim..."></textarea>
+
+          <button type="button" class="outline-btn full-btn" id="saveNotesBtn">
+            Save Notes
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="app-footer" hidden>
+      <span>CHECK W RABY</span>
+      <span>Responsible AI use starts with evidence.</span>
+      <span>Verification is an assessment, not a guarantee of truth.</span>
+    </footer>
+
+  </main>
+
+  <!-- HISTORY MODAL -->
+  <div id="historyModal" class="modal hidden">
+    <div class="modal-card">
+
+      <div class="modal-heading">
+        <div>
+          <span class="eyebrow">YOUR RECORDS</span>
+          <h2>Verification History</h2>
+        </div>
+
+        <button id="closeHistoryBtn" class="icon-btn" aria-label="Close history">
+          ✕
+        </button>
+      </div>
+
+      <div id="historyList"></div>
+
+      <button class="outline-btn full-btn" id="closeHistoryBottom">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION -->
+  <div id="toast" class="toast" role="status"></div>
+
+ <!-- Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Authentication -->
+<script src="auth.js"></script>
+
+<!-- Main website functionality -->
+<script src="script.js"></script>
+
+<!-- PDF and DOCX libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+
+<!-- Additional Veyra features -->
+<script src="features.js"></script>
+
+<!-- COPYRIGHT FOOTER -->
+    <footer class="site-footer">
+        <p>© 2026 Check W Raby. All Rights Reserved.</p>
+        <span>AI Answer Verification Assistant</span>
+    </footer>
+
+</body>
+</html>

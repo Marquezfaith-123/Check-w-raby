@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100608">
+  <title>Check W Raby | AI Answer Verification</title>
+  <link rel="icon" type="image/png" href="cat.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main id="app" class="app hidden">
+
+    <!-- USER PROFILE OVERVIEW -->
+    <section id="profile-overview" class="profile-overview hidden">
+
+      <div class="profile-page-heading">
+        <button type="button" id="back-to-workspace" class="outline-btn">
+          ← Back to Workspace
+        </button>
+        <h2>My Profile</h2>
+        <p>Your Veyra AI account and verification activity.</p>
+      </div>
+
+      <div class="profile-information">
+        <div class="profile-large-avatar" id="profileLargeAvatar">U</div>
+        <div>
+          <h3 id="profile-name">My Account</h3>
+          <p id="profile-email">Loading email...</p>
+          <span id="profile-member-role">Member</span>
+        </div>
+      </div>
+
+      <div class="profile-stat-grid">
+        <article class="profile-stat-card">
+          <span>Total Searches</span>
+          <strong id="profile-search-count">0</strong>
+        </article>
+
+        <article class="profile-stat-card">
+          <span>Saved Sessions</span>
+          <strong id="profile-session-count">0</strong>
+        </article>
+
+        <article class="profile-stat-card">
+          <span>Claims Reviewed</span>
+          <strong id="profile-claims-count">0</strong>
+        </article>
+
+        <article class="profile-stat-card">
+          <span>Verified Claims</span>
+          <strong id="profile-verified-count">0</strong>
+        </article>
+
+        <article class="profile-stat-card">
+          <span>Pending Claims</span>
+          <strong id="profile-pending-count">0</strong>
+        </article>
+
+        <article class="profile-stat-card">
+          <span>Conflicting Claims</span>
+          <strong id="profile-conflict-count">0</strong>
+        </article>
+      </div>
+
+      <div class="profile-account-details">
+        <h3>Account Information</h3>
+        <p>Email: <span id="profile-detail-email">-</span></p>
+        <p>Account created: <span id="profile-created-date">-</span></p>
+      </div>
+    </section>
+
+  </main>
+
+ <!-- Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Authentication -->
+<script src="auth.js"></script>
+
+ <!-- COPYRIGHT FOOTER -->
+    <footer class="site-footer">
+        <p>© 2026 Check W Raby. All Rights Reserved.</p>
+        <span>AI Answer Verification Assistant</span>
+    </footer>
+
+</body>
+</html>
